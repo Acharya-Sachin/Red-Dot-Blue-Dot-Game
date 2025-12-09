@@ -28,6 +28,8 @@ public class TopLevel_UI extends JFrame {
         blueDot.setBattlePanel(battlePanel);
         redDot.setBattlePanel(battlePanel); // giving red dot a reference to the battle panel
         blueDot.setRedDotPropertyListener(redDot);
+
+        blueDot.startRandomMovement(); 
         // Create the start/stop button
         StartStop_RedDot_Button startStopButton = new StartStop_RedDot_Button(redDot);
 
