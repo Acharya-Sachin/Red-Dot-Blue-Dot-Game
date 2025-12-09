@@ -1,6 +1,7 @@
 package observer_pattern.ui_objects;
 
 import java.util.List;
+
 import observer_pattern.ui_control.BattlePanel;
 
 public class Projectile {
@@ -37,7 +38,7 @@ public class Projectile {
         int dx = redDot.getX() - blueDotX;
         int dy = redDot.getY() - blueDotY;
         double distance = Math.sqrt(dx * dx + dy * dy);
-        double speed = 5; // Vector distance of projectile in pixels immediately after firing.
+        double speed = 10; // Vector distance of projectile in pixels immediately after firing.
         double vx = (dx / distance) * speed;
         double vy = (dy / distance) * speed;
 
