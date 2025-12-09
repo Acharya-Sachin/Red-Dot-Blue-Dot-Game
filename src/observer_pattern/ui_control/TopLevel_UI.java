@@ -1,11 +1,12 @@
 package observer_pattern.ui_control;
 
-import javax.swing.*;
+import java.awt.BorderLayout;
 
-import observer_pattern.listeners.*;
-import observer_pattern.ui_objects.*;
+import javax.swing.JFrame;
 
-import java.awt.*;
+import observer_pattern.listeners.BattlePanel_KeyListener;
+import observer_pattern.ui_objects.BlueDot;
+import observer_pattern.ui_objects.RedDot;
 
 public class TopLevel_UI extends JFrame {
     private final BattlePanel battlePanel;
@@ -25,6 +26,7 @@ public class TopLevel_UI extends JFrame {
         // Create the battle panel
         battlePanel = new BattlePanel(blueDot, redDot);
         blueDot.setBattlePanel(battlePanel);
+        redDot.setBattlePanel(battlePanel); // giving red dot a reference to the battle panel
         blueDot.setRedDotPropertyListener(redDot);
         // Create the start/stop button
         StartStop_RedDot_Button startStopButton = new StartStop_RedDot_Button(redDot);
