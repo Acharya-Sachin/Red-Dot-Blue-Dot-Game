@@ -1,10 +1,11 @@
 package observer_pattern.ui_objects;
 
-import java.awt.Graphics;
 import java.awt.Color;
+import java.awt.Graphics;
+
 import observer_pattern.interfaces.BattlePanelOps;
+import observer_pattern.listeners.RedDot_PropertyListener;
 import observer_pattern.ui_control.BattlePanel;
-import observer_pattern.listeners.*;
 
 public class BlueDot implements BattlePanelOps {
     private int x;
@@ -67,8 +68,10 @@ public class BlueDot implements BattlePanelOps {
     }
 
     public void drawBlueDot(BattlePanel panel, Graphics g) {
+        if( this.x == 0 && this.y == 0){
         setX(panel.getWidth() / 2);
         setY(panel.getHeight() / 2);
+        }
         g.setColor(Color.BLUE);
         g.fillOval(this.x - 15, this.y - 15, 30, 30);
 
